@@ -1,0 +1,63 @@
+{
+  "country": "MK",
+  "version": "mk-2024.1",
+  "source_notes": [
+    "Adult (18+) population of North Macedonia, approximate values.",
+    "Age/gender: State Statistical Office (MAKStat) Census 2021 (approx).",
+    "Income: net household income brackets adapted to local distribution (EUR-equivalent labels kept for cross-country comparability; interpret one bracket lower in PPP terms).",
+    "Education: MAKStat Census 2021 educational attainment (approx).",
+    "Urbanicity: Census 2021 urban/rural (suburban approximated from peri-urban municipalities).",
+    "Replace with MAKStat microdata for thesis-grade precision; format is drop-in."
+  ],
+  "marginals": {
+    "age_bracket": {
+      "18-24": 0.105,
+      "25-34": 0.170,
+      "35-44": 0.180,
+      "45-54": 0.165,
+      "55-64": 0.165,
+      "65+": 0.215
+    },
+    "gender": {
+      "female": 0.505,
+      "male": 0.495
+    },
+    "income_bracket": {
+      "under_25k": 0.62,
+      "25k-50k": 0.27,
+      "50k-75k": 0.07,
+      "75k-100k": 0.025,
+      "100k-150k": 0.01,
+      "150k_plus": 0.005
+    },
+    "urbanicity": {
+      "urban": 0.46,
+      "suburban": 0.16,
+      "rural": 0.38
+    }
+  },
+  "conditionals": {
+    "education": {
+      "by": "age_bracket",
+      "tables": {
+        "18-24": { "high_school_or_less": 0.60, "some_college": 0.25, "bachelor": 0.13, "graduate": 0.02 },
+        "25-34": { "high_school_or_less": 0.50, "some_college": 0.10, "bachelor": 0.32, "graduate": 0.08 },
+        "35-44": { "high_school_or_less": 0.56, "some_college": 0.09, "bachelor": 0.27, "graduate": 0.08 },
+        "45-54": { "high_school_or_less": 0.64, "some_college": 0.08, "bachelor": 0.22, "graduate": 0.06 },
+        "55-64": { "high_school_or_less": 0.70, "some_college": 0.07, "bachelor": 0.18, "graduate": 0.05 },
+        "65+": { "high_school_or_less": 0.80, "some_college": 0.05, "bachelor": 0.12, "graduate": 0.03 }
+      }
+    },
+    "employment": {
+      "by": "age_bracket",
+      "tables": {
+        "18-24": { "employed": 0.35, "student": 0.42, "unemployed": 0.15, "not_in_labor_force": 0.08, "retired": 0.0 },
+        "25-34": { "employed": 0.65, "student": 0.05, "unemployed": 0.15, "not_in_labor_force": 0.15, "retired": 0.0 },
+        "35-44": { "employed": 0.70, "student": 0.005, "unemployed": 0.12, "not_in_labor_force": 0.175, "retired": 0.0 },
+        "45-54": { "employed": 0.68, "student": 0.0, "unemployed": 0.11, "not_in_labor_force": 0.20, "retired": 0.01 },
+        "55-64": { "employed": 0.52, "student": 0.0, "unemployed": 0.07, "not_in_labor_force": 0.16, "retired": 0.25 },
+        "65+": { "employed": 0.04, "student": 0.0, "unemployed": 0.0, "not_in_labor_force": 0.06, "retired": 0.90 }
+      }
+    }
+  }
+}
